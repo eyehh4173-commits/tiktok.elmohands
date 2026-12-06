@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ELMOHANDS MARWAN</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#070b14;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px;overflow:hidden;position:relative}
+.bg{position:fixed;inset:-50%;width:200%;height:200%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-22deg);pointer-events:none;z-index:1;opacity:.14}
+.row{white-space:nowrap;font-size:30px;font-weight:900;letter-spacing:8px;color:transparent;-webkit-text-stroke:1px #00f2fe;animation:sl 20s linear infinite}
+.row:nth-child(even){animation-direction:reverse;-webkit-text-stroke:1px #ff0050}
+@keyframes sl{to{transform:translateX(-25%)}}
+.card{position:relative;z-index:3;background:rgba(12,18,34,.9);backdrop-filter:blur(14px);border:2px solid #00f2fe;border-radius:26px;padding:24px 16px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.9);animation:brd 3s infinite alternate}
+@keyframes brd{0%{border-color:#00f2fe}50%{border-color:#ff0050}100%{border-color:#facc15}}
+.tag{display:inline-block;border:1px solid #facc15;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:2px;color:#fde047;margin-bottom:10px}
+h1{font-size:21px;margin-bottom:6px;color:#00f2fe}
+.ib{display:flex;gap:6px;margin:14px 0}
+input{flex:1;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:14px;outline:none;direction:ltr}
+.pst{background:#1e293b;border:none;color:#fff;padding:0 12px;border-radius:14px;font-weight:900;font-size:12px}
+.btn{width:100%;padding:13px;border:none;border-radius:22px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff0050,#00f2fe);cursor:pointer}
+#res{display:none;margin-top:14px;background:rgba(255,255,255,.06);border:1px solid #facc15;border-radius:18px;padding:12px}
+.th{width:95px;height:125px;object-fit:cover;border-radius:12px;border:2px solid #facc15;margin-bottom:6px}
+.dl{display:block;width:100%;padding:12px;border:none;border-radius:15px;font-weight:900;font-size:14px;margin-top:7px;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<div class="card">
+ <div class="tag">ELMOHANDS MARWAN</div>
+ <h1>تحميل تيك توك بدون علامة مائية 🎵</h1>
+ <div class="ib">
+  <input type="text" id="u" placeholder="ضع رابط تيك توك هنا...">
+  <button type="button" class="pst" onclick="pst()">لصق 📋</button>
+ </div>
+ <button type="button" class="btn" onclick="go()">جلب الفيديو والصوت ⚡</button>
+ <div id="st" style="color:#facc15;font-size:13px;margin-top:9px;font-weight:700"></div>
+
+ <div id="res">
+  <img id="th" class="th">
+  <div id="tt" style="font-size:12px;color:#e2e8f0;margin-bottom:6px"></div>
+  <button type="button" class="dl" style="background:#16a34a" onclick="dlFile(vUrl,'ELMOHANDS_Video.mp4')">تنزيل فيديو MP4 للموبايل 🎬⬇️</button>
+  <button type="button" class="dl" style="background:#d97706" onclick="dlFile(mUrl,'ELMOHANDS_Audio.mp3')">تنزيل صوت MP3 للموبايل 🎧⬇️</button>
+ </div>
+ <div style="margin-top:14px;font-size:11px;color:#94a3b8;font-weight:900">POWERED BY ELMOHANDS MARWAN 👑</div>
+</div>
+
+<script>
+var b=document.getElementById('bg'),r='',t='ELMOHANDS MARWAN • ';
+for(var i=0;i<12;i++)r+='<div class="row">'+t.repeat(8)+'</div>';
+b.innerHTML=r;
+
+var vUrl='',mUrl='';
+async function pst(){try{document.getElementById('u').value=await navigator.clipboard.readText()}catch(e){document.getElementById('st').innerText='اضغط مطولاً واختر لصق'}}
+
+async function go(){
+ var url=document.getElementById('u').value.trim(),st=document.getElementById('st');
+ if(!url||url.indexOf('tiktok')===-1){st.innerText='⚠️ ضع رابط تيك توك صحيح!';return}
+ st.innerText='⏳ جاري جلب البيانات...';document.getElementById('res').style.display='none';
+ var ep='https://tikwm.com'+'/api/?url='+encodeURIComponent(url);
+ try{
+  var res=await fetch(ep);
+  var d=await res.json();
+  if(d.code===0&&d.data){
+   document.getElementById('th').src=d.data.cover;
+   document.getElementById('tt').innerText=d.data.title||'جاهز للتنزيل';
+   vUrl=d.data.play;mUrl=d.data.music;
+   document.getElementById('res').style.display='block';
+   st.innerText='✅ اختر التحميل بالأسفل:';
+  }else st.innerText='❌ الفيديو خاص أو غير مدعوم';
+ }catch(e){st.innerText='⚠️ تأكد من اتصالك بالإنترنت'}
+}
+
+async function dlFile(link,fname){
+ var st=document.getElementById('st');
+ st.innerText='⏳ جاري تنزيل الملف إلى هاتفك... انتظر ثواني';
+ try{
+  var r=await fetch(link);
+  var blob=await r.blob();
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fname;
+  document.body.appendChild(a);a.click();a.remove();
+  st.innerText='✅ تم حفظ الملف في هاتفك بنجاح!';
+ }catch(e){
+  window.open(link,'_blank');
+  st.innerText='💡 اضغط على الثلاث نقاط بالأسفل واختر تنزيل (Download)';
+ }
+}
+</script>
+</body>
+</html>
