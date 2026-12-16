@@ -7,31 +7,35 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:radial-gradient(ellipse at top,#161d31 0%,#060913 60%,#020308 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;overflow-y:auto;overflow-x:hidden;position:relative}
+body{background:radial-gradient(ellipse at top,#161d31 0%,#060913 60%,#020308 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;overflow-y:auto;overflow-x:hidden;position:relative}
 .bg-text{position:fixed;inset:-50%;width:200%;height:200%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-20deg);pointer-events:none;z-index:0;opacity:.08}
 .row{white-space:nowrap;font-size:32px;font-weight:900;letter-spacing:10px;color:transparent;-webkit-text-stroke:1px #ffd700;animation:sl 25s linear infinite}
 .row:nth-child(even){animation-direction:reverse;-webkit-text-stroke:1px #00f2fe}
 @keyframes sl{to{transform:translateX(-25%)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.card{position:relative;z-index:3;background:linear-gradient(145deg,rgba(18,24,42,.92),rgba(9,12,24,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1.5px solid rgba(255,215,0,.45);border-radius:30px;padding:24px 18px;width:100%;max-width:440px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.2);margin:auto}
-.top-decor{font-size:20px;letter-spacing:5px;margin-bottom:6px;animation:pulse 2s infinite alternate}
-@keyframes pulse{from{transform:scale(.97);opacity:.85}to{transform:scale(1.03);opacity:1}}
-.yr-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(255,215,0,.15),rgba(255,0,80,.15));border:1px solid #ffd700;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1.5px;color:#ffd700;margin-bottom:10px;box-shadow:0 0 15px rgba(255,215,0,.25)}
-h1{font-size:22px;font-weight:900;margin-bottom:12px;background:linear-gradient(to right,#fff,#ffd700,#00f2fe,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3.5s linear infinite}
+
+/* احتفال 2027 الخارجي */
+.celebrate-2027{position:relative;z-index:3;text-align:center;margin-bottom:18px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.garland{font-size:24px;letter-spacing:6px;margin-bottom:4px;filter:drop-shadow(0 0 8px rgba(255,215,0,.6))}
+.year-hero{font-size:48px;font-weight:900;line-height:1;background:linear-gradient(to right,#ffd700,#fff,#ff0050,#00f2fe,#ffd700);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3s linear infinite;filter:drop-shadow(0 0 20px rgba(255,215,0,.45))}
+.year-sub{font-size:13px;font-weight:900;color:#fde047;letter-spacing:2px;margin-top:4px;text-shadow:0 0 10px rgba(253,224,71,.5)}
 @keyframes shn{to{background-position:200% center}}
+
+.card{position:relative;z-index:3;background:linear-gradient(145deg,rgba(18,24,42,.92),rgba(9,12,24,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1.5px solid rgba(255,215,0,.45);border-radius:30px;padding:24px 18px;width:100%;max-width:440px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.2)}
+.yr-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(255,215,0,.15),rgba(255,0,80,.15));border:1px solid #ffd700;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1.5px;color:#ffd700;margin-bottom:10px}
+h1{font-size:21px;font-weight:900;margin-bottom:12px;color:#fff}
 .ib{display:flex;gap:8px;margin:14px 0}
 input{flex:1;padding:13px 14px;border-radius:16px;border:1.5px solid rgba(255,215,0,.35);background:rgba(0,0,0,.55);color:#fff;font-size:14px;outline:none;direction:ltr;transition:.3s}
 input:focus{border-color:#00f2fe;box-shadow:0 0 18px rgba(0,242,254,.35)}
-.pst{background:linear-gradient(135deg,#1e293b,#334155);border:1px solid rgba(255,255,255,.2);color:#ffd700;padding:0 14px;border-radius:16px;font-weight:900;font-size:13px;cursor:pointer;transition:.2s}
-.pst:active{transform:scale(.95)}
+.pst{background:linear-gradient(135deg,#1e293b,#334155);border:1px solid rgba(255,255,255,.2);color:#ffd700;padding:0 14px;border-radius:16px;font-weight:900;font-size:13px;cursor:pointer}
 .btn{width:100%;padding:14px;border:none;border-radius:18px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e11d48,#ff0050,#f59e0b);background-size:200% auto;cursor:pointer;box-shadow:0 10px 25px rgba(225,29,72,.4);transition:.3s}
 .btn:hover{background-position:right center;transform:translateY(-2px)}
-#res{display:none;margin-top:16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,0,.4);border-radius:22px;padding:14px;max-height:58vh;overflow-y:auto;scroll-behavior:smooth}
+#res{display:none;margin-top:16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,0,.4);border-radius:22px;padding:14px;max-height:55vh;overflow-y:auto;scroll-behavior:smooth}
 #res::-webkit-scrollbar{width:6px}
 #res::-webkit-scrollbar-thumb{background:linear-gradient(#ffd700,#ff0050);border-radius:10px}
-.th{width:95px;height:125px;object-fit:cover;border-radius:14px;border:2px solid #ffd700;margin-bottom:8px;box-shadow:0 5px 15px rgba(0,0,0,.6)}
-.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:16px;font-weight:900;font-size:14px;margin-top:8px;color:#fff;cursor:pointer;transition:.2s;box-shadow:0 6px 15px rgba(0,0,0,.4)}
-.dl:active{transform:scale(.97)}
+.th{width:95px;height:125px;object-fit:cover;border-radius:14px;border:2px solid #ffd700;margin-bottom:8px}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:16px;font-weight:900;font-size:14px;margin-top:8px;color:#fff;cursor:pointer}
 .img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
 .img-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .img-card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
@@ -42,9 +46,13 @@ input:focus{border-color:#00f2fe;box-shadow:0 0 18px rgba(0,242,254,.35)}
 <div class="bg-text" id="bg"></div>
 <canvas id="fx"></canvas>
 
+<div class="celebrate-2027">
+ <div class="garland">🎊 ✨ 🎆 🥂 🎆 ✨ 🎊</div>
+ <div class="year-hero">2027</div>
+ <div class="year-sub">🎉 HAPPY NEW YEAR • VIP EDITION 🎉</div>
+</div>
 <div class="card">
- <div class="top-decor">✨ 🎊 👑 🥂 ✨</div>
- <div class="yr-badge">ELMOHANDS MARWAN • 2027 🎉</div>
+ <div class="yr-badge">ELMOHANDS MARWAN 👑</div>
  <h1>تحميل تيك توك بدون علامة مائية 🎵</h1>
  <div class="ib">
   <input type="text" id="u" placeholder="ضع رابط الفيديو أو الصور هنا...">
@@ -65,7 +73,7 @@ input:focus{border-color:#00f2fe;box-shadow:0 0 18px rgba(0,242,254,.35)}
   </div>
   <button type="button" class="dl" style="background:linear-gradient(135deg,#d97706,#f59e0b)" onclick="dlFile(mUrl,'ELMOHANDS_Audio_2027.mp3')">تنزيل الصوت الأصلي MP3 🎧⬇️</button>
  </div>
- <div style="margin-top:16px;font-size:11px;color:#94a3b8;font-weight:900;letter-spacing:1px">POWERED BY ELMOHANDS MARWAN 👑 2027</div>
+ <div style="margin-top:16px;font-size:11px;color:#94a3b8;font-weight:900;letter-spacing:1px">POWERED BY ELMOHANDS MARWAN 👑</div>
 </div>
 
 <script>
@@ -73,23 +81,46 @@ var b=document.getElementById('bg'),r='',t='ELMOHANDS MARWAN 2027 • ';
 for(var i=0;i<12;i++)r+='<div class="row">'+t.repeat(8)+'</div>';
 b.innerHTML=r;
 
-var c=document.getElementById('fx'),ctx=c.getContext('2d'),w,h,pts=[];
+var c=document.getElementById('fx'),ctx=c.getContext('2d'),w,h,pts=[],sparks=[];
 function rsz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
 window.onresize=rsz;rsz();
-for(var i=0;i<45;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*1.2+.4,c:i%2?'#ffd700':'#00f2fe'});
+for(var i=0;i<50;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*1.2+.4,c:i%2?'#ffd700':'#00f2fe'});
+
+function boom(){
+ var bx=Math.random()*(w*0.8)+w*0.1,by=Math.random()*(h*0.4)+50;
+ var cols=['#ffd700','#ff0050','#00f2fe','#a855f7','#22c55e'];
+ var col=cols[Math.floor(Math.random()*cols.length)];
+ for(var i=0;i<28;i++){
+  var ang=(Math.PI*2/28)*i,spd=Math.random()*3+1.5;
+  sparks.push({x:bx,y:by,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,a:1,c:col});
+ }
+}
+setInterval(boom,1800);
+
 function anim(){
  ctx.clearRect(0,0,w,h);
- pts.forEach(p=>{
+ pts.forEach(function(p){
   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
   ctx.fillStyle=p.c;ctx.globalAlpha=.65;ctx.fill();
   p.y+=p.s;if(p.y>h){p.y=-5;p.x=Math.random()*w}
  });
+ for(var i=sparks.length-1;i>=0;i--){
+  var s=sparks[i];
+  ctx.beginPath();ctx.arc(s.x,s.y,2.2,0,Math.PI*2);
+  ctx.fillStyle=s.c;ctx.globalAlpha=s.a;ctx.fill();
+  s.x+=s.vx;s.y+=s.vy;s.vy+=0.04;s.a-=0.02;
+  if(s.a<=0)sparks.splice(i,1);
+ }
+ ctx.globalAlpha=1;
  requestAnimationFrame(anim);
 }
 anim();
 
 var vUrl='',mUrl='';
-async function pst(){try{document.getElementById('u').value=await navigator.clipboard.readText()}catch(e){document.getElementById('st').innerText='اضغط مطولاً داخل المربع واختر لصق'}}
+async function pst(){
+ try{document.getElementById('u').value=await navigator.clipboard.readText()}
+ catch(e){document.getElementById('st').innerText='اضغط مطولاً داخل المربع واختر لصق'}
+}
 
 async function go(){
  var url=document.getElementById('u').value.trim(),st=document.getElementById('st');
@@ -97,7 +128,7 @@ async function go(){
  st.innerText='⏳ جاري جلب البيانات بأعلى جودة...';
  var resBox=document.getElementById('res');
  resBox.style.display='none';
- var ep='https://tikwm.com;
+ var ep='https://tikwm.com'+'/api/?url='+encodeURIComponent(url);
  try{
   var res=await fetch(ep);
   var d=await res.json();
@@ -133,6 +164,7 @@ async function go(){
     st.innerText='✅ الفيديو جاهز للتنزيل بالأسفل:';
    }
    resBox.style.display='block';
+   boom();
    setTimeout(function(){resBox.scrollIntoView({behavior:'smooth',block:'nearest'})},150);
   }else st.innerText='❌ المحتوى خاص أو الرابط غير صالح';
  }catch(e){st.innerText='⚠️ تأكد من اتصالك بالإنترنت وحاول مجدداً'}
