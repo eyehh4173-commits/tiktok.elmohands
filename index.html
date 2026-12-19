@@ -7,42 +7,59 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:radial-gradient(ellipse at top,#161d31 0%,#060913 60%,#020308 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;overflow-y:auto;overflow-x:hidden;position:relative}
-.bg-text{position:fixed;inset:-50%;width:200%;height:200%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-20deg);pointer-events:none;z-index:0;opacity:.08}
-.row{white-space:nowrap;font-size:32px;font-weight:900;letter-spacing:10px;color:transparent;-webkit-text-stroke:1px #ffd700;animation:sl 25s linear infinite}
+body{background:radial-gradient(ellipse at top,#1c2541 0%,#090d1a 55%,#03040a 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 14px 36px;overflow-y:auto;overflow-x:hidden;position:relative}
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(255,0,80,.18),transparent 42%),radial-gradient(circle at 85% 25%,rgba(0,242,254,.18),transparent 45%),radial-gradient(circle at 50% 85%,rgba(255,215,0,.14),transparent 50%)}
+.bg-text{position:fixed;inset:-50%;width:200%;height:200%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-20deg);pointer-events:none;z-index:0;opacity:.07}
+.row{white-space:nowrap;font-size:32px;font-weight:900;letter-spacing:10px;color:transparent;-webkit-text-stroke:1px #ffd700;animation:sl 26s linear infinite}
 .row:nth-child(even){animation-direction:reverse;-webkit-text-stroke:1px #00f2fe}
 @keyframes sl{to{transform:translateX(-25%)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-/* احتفال 2027 الخارجي */
-.celebrate-2027{position:relative;z-index:3;text-align:center;margin-bottom:18px;animation:float 3s ease-in-out infinite}
+.celebrate-2027{position:relative;z-index:3;text-align:center;margin-bottom:16px;animation:float 3.2s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.garland{font-size:24px;letter-spacing:6px;margin-bottom:4px;filter:drop-shadow(0 0 8px rgba(255,215,0,.6))}
-.year-hero{font-size:48px;font-weight:900;line-height:1;background:linear-gradient(to right,#ffd700,#fff,#ff0050,#00f2fe,#ffd700);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3s linear infinite;filter:drop-shadow(0 0 20px rgba(255,215,0,.45))}
-.year-sub{font-size:13px;font-weight:900;color:#fde047;letter-spacing:2px;margin-top:4px;text-shadow:0 0 10px rgba(253,224,71,.5)}
-@keyframes shn{to{background-position:200% center}}
+.garland{font-size:24px;letter-spacing:6px;margin-bottom:2px;filter:drop-shadow(0 0 10px rgba(255,215,0,.65))}
+.year-hero{font-size:52px;font-weight:900;line-height:1.05;background:linear-gradient(90deg,#ffd700,#fff,#ff2a6d,#00f2fe,#ffd700);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3.2s linear infinite;filter:drop-shadow(0 0 22px rgba(255,215,0,.45))}
+.year-sub{font-size:12px;font-weight:900;color:#fde047;letter-spacing:2px;margin-top:4px}
+@keyframes shn{to{background-position:220% center}}
 
-.card{position:relative;z-index:3;background:linear-gradient(145deg,rgba(18,24,42,.92),rgba(9,12,24,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1.5px solid rgba(255,215,0,.45);border-radius:30px;padding:24px 18px;width:100%;max-width:440px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.2)}
-.yr-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(255,215,0,.15),rgba(255,0,80,.15));border:1px solid #ffd700;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1.5px;color:#ffd700;margin-bottom:10px}
+.card{position:relative;z-index:3;background:linear-gradient(155deg,rgba(20,28,50,.9),rgba(8,12,24,.96));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1.5px solid rgba(255,215,0,.45);border-radius:32px;padding:24px 18px;width:100%;max-width:465px;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.95),inset 0 1px 1px rgba(255,255,255,.22)}
+.card::before{content:'';position:absolute;inset:-1.5px;border-radius:33px;background:linear-gradient(135deg,rgba(255,215,0,.65),transparent 35%,transparent 65%,rgba(0,242,254,.65));z-index:-1;pointer-events:none}
+.yr-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.6);padding:4px 16px;border-radius:20px;font-size:12px;font-weight:900;color:#ffd700;margin-bottom:10px}
 h1{font-size:21px;font-weight:900;margin-bottom:12px;color:#fff}
-.ib{display:flex;gap:8px;margin:14px 0}
+
+.plat-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.plat{padding:10px 6px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;font-size:12.5px;font-weight:900;cursor:pointer;transition:.25s}
+.plat.active[data-p="tiktok"]{border-color:#00f2fe;background:linear-gradient(135deg,rgba(255,0,80,.25),rgba(0,242,254,.22));color:#fff;box-shadow:0 0 16px rgba(0,242,254,.25)}
+.plat.active[data-p="facebook"]{border-color:#3b82f6;background:linear-gradient(135deg,rgba(37,99,235,.35),rgba(59,130,246,.18));color:#fff;box-shadow:0 0 16px rgba(59,130,246,.3)}
+.plat.active[data-p="instagram"]{border-color:#f43f5e;background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(225,29,72,.32));color:#fff;box-shadow:0 0 16px rgba(244,63,94,.3)}
+
+.ib{display:flex;gap:8px;margin:10px 0 12px}
 input{flex:1;padding:13px 14px;border-radius:16px;border:1.5px solid rgba(255,215,0,.35);background:rgba(0,0,0,.55);color:#fff;font-size:14px;outline:none;direction:ltr;transition:.3s}
 input:focus{border-color:#00f2fe;box-shadow:0 0 18px rgba(0,242,254,.35)}
-.pst{background:linear-gradient(135deg,#1e293b,#334155);border:1px solid rgba(255,255,255,.2);color:#ffd700;padding:0 14px;border-radius:16px;font-weight:900;font-size:13px;cursor:pointer}
-.btn{width:100%;padding:14px;border:none;border-radius:18px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e11d48,#ff0050,#f59e0b);background-size:200% auto;cursor:pointer;box-shadow:0 10px 25px rgba(225,29,72,.4);transition:.3s}
+.pst{background:linear-gradient(135deg,#1e293b,#334155);border:1px solid rgba(255,255,255,.22);color:#ffd700;padding:0 14px;border-radius:16px;font-weight:900;font-size:13px;cursor:pointer}
+.btn{width:100%;padding:14px;border:none;border-radius:18px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e11d48,#ff0050,#f59e0b);background-size:200% auto;cursor:pointer;box-shadow:0 12px 28px rgba(225,29,72,.42);transition:.3s}
 .btn:hover{background-position:right center;transform:translateY(-2px)}
-#res{display:none;margin-top:16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,0,.4);border-radius:22px;padding:14px;max-height:55vh;overflow-y:auto;scroll-behavior:smooth}
+
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.q-btn{padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12px;font-weight:900;cursor:pointer;transition:.2s}
+.q-btn.fb:hover{border-color:#3b82f6;color:#93c5fd}
+.q-btn.ig:hover{border-color:#f43f5e;color:#fda4af}
+
+#st{color:#ffd700;font-size:13px;margin-top:12px;font-weight:800;min-height:20px}
+#res{display:none;margin-top:14px;background:rgba(0,0,0,.52);border:1px solid rgba(255,215,0,.38);border-radius:22px;padding:14px;max-height:58vh;overflow-y:auto;scroll-behavior:smooth}
 #res::-webkit-scrollbar{width:6px}
 #res::-webkit-scrollbar-thumb{background:linear-gradient(#ffd700,#ff0050);border-radius:10px}
-.th{width:95px;height:125px;object-fit:cover;border-radius:14px;border:2px solid #ffd700;margin-bottom:8px}
+.th{width:110px;height:140px;object-fit:cover;border-radius:16px;border:2px solid #ffd700;margin-bottom:8px}
 .dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:16px;font-weight:900;font-size:14px;margin-top:8px;color:#fff;cursor:pointer}
 .img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
 .img-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .img-card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
 .img-dl{background:linear-gradient(90deg,#0284c7,#00f2fe);color:#000;border:none;padding:8px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer}
+.foot{margin-top:16px;font-size:11px;color:#94a3b8;font-weight:900;letter-spacing:1px}
 </style>
 </head>
 <body>
+<div class="aurora"></div>
 <div class="bg-text" id="bg"></div>
 <canvas id="fx"></canvas>
 
@@ -51,31 +68,49 @@ input:focus{border-color:#00f2fe;box-shadow:0 0 18px rgba(0,242,254,.35)}
  <div class="year-hero">2027</div>
  <div class="year-sub">🎉 HAPPY NEW YEAR • VIP EDITION 🎉</div>
 </div>
+
 <div class="card">
  <div class="yr-badge">ELMOHANDS MARWAN 👑</div>
- <h1>تحميل تيك توك بدون علامة مائية 🎵</h1>
+ <h1 id="main-title">تحميل تيك توك بدون علامة مائية 🎵</h1>
+
+ <div class="plat-bar">
+  <button type="button" class="plat active" data-p="tiktok" onclick="setPlatform('tiktok')">🎵 تيك توك</button>
+  <button type="button" class="plat" data-p="facebook" onclick="setPlatform('facebook')">📘 فيسبوك</button>
+  <button type="button" class="plat" data-p="instagram" onclick="setPlatform('instagram')">📸 إنستغرام</button>
+ </div>
+
  <div class="ib">
   <input type="text" id="u" placeholder="ضع رابط الفيديو أو الصور هنا...">
   <button type="button" class="pst" onclick="pst()">لصق 📋</button>
  </div>
- <button type="button" class="btn" onclick="go()">جلب المحتوى الآن ⚡</button>
- <div id="st" style="color:#ffd700;font-size:13px;margin-top:10px;font-weight:800"></div>
+
+ <button type="button" class="btn" id="go-btn" onclick="go()">جلب المحتوى الآن ⚡</button>
+
+ <div class="quick-actions">
+  <button type="button" class="q-btn fb" onclick="quickRun('facebook')">⬇️ تحميل فيسبوك بدون علامة</button>
+  <button type="button" class="q-btn ig" onclick="quickRun('instagram')">⬇️ تحميل إنستغرام بدون علامة</button>
+ </div>
+
+ <div id="st"></div>
+
  <div id="res">
   <div id="vid-box">
-   <img id="th" class="th">
+   <img id="th" class="th" alt="معاينة">
    <div id="tt" style="font-size:12px;color:#e2e8f0;margin-bottom:8px;line-height:1.5"></div>
    <button type="button" class="dl" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="dlFile(vUrl,'ELMOHANDS_Video_2027.mp4')">تنزيل فيديو MP4 بدون علامة 🎬⬇️</button>
   </div>
+
   <div id="img-box" style="display:none">
    <div id="img-title" style="font-size:12px;color:#e2e8f0;margin-bottom:8px"></div>
    <div style="font-size:12px;color:#ffd700;font-weight:900;margin-bottom:6px">🖼️ اختر الصورة التي تريد تنزيلها:</div>
    <div id="img-grid" class="img-grid"></div>
   </div>
-  <button type="button" class="dl" style="background:linear-gradient(135deg,#d97706,#f59e0b)" onclick="dlFile(mUrl,'ELMOHANDS_Audio_2027.mp3')">تنزيل الصوت الأصلي MP3 🎧⬇️</button>
- </div>
- <div style="margin-top:16px;font-size:11px;color:#94a3b8;font-weight:900;letter-spacing:1px">POWERED BY ELMOHANDS MARWAN 👑</div>
-</div>
 
+  <button type="button" id="aud-btn" class="dl" style="background:linear-gradient(135deg,#d97706,#f59e0b)" onclick="dlFile(mUrl,'ELMOHANDS_Audio_2027.mp3')">تنزيل الصوت الأصلي MP3 🎧⬇️</button>
+ </div>
+
+ <div class="foot">POWERED BY ELMOHANDS MARWAN 👑 2027</div>
+</div>
 <script>
 var b=document.getElementById('bg'),r='',t='ELMOHANDS MARWAN 2027 • ';
 for(var i=0;i<12;i++)r+='<div class="row">'+t.repeat(8)+'</div>';
@@ -84,18 +119,18 @@ b.innerHTML=r;
 var c=document.getElementById('fx'),ctx=c.getContext('2d'),w,h,pts=[],sparks=[];
 function rsz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
 window.onresize=rsz;rsz();
-for(var i=0;i<50;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*1.2+.4,c:i%2?'#ffd700':'#00f2fe'});
+for(var i=0;i<55;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*1.2+.4,c:i%2?'#ffd700':'#00f2fe'});
 
 function boom(){
  var bx=Math.random()*(w*0.8)+w*0.1,by=Math.random()*(h*0.4)+50;
  var cols=['#ffd700','#ff0050','#00f2fe','#a855f7','#22c55e'];
  var col=cols[Math.floor(Math.random()*cols.length)];
- for(var i=0;i<28;i++){
-  var ang=(Math.PI*2/28)*i,spd=Math.random()*3+1.5;
+ for(var i=0;i<30;i++){
+  var ang=(Math.PI*2/30)*i,spd=Math.random()*3.2+1.4;
   sparks.push({x:bx,y:by,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,a:1,c:col});
  }
 }
-setInterval(boom,1800);
+setInterval(boom,1700);
 
 function anim(){
  ctx.clearRect(0,0,w,h);
@@ -116,63 +151,185 @@ function anim(){
 }
 anim();
 
-var vUrl='',mUrl='';
+var currentPlatform='tiktok',vUrl='',mUrl='';
+
+function setPlatform(p){
+ currentPlatform=p;
+ document.querySelectorAll('.plat').forEach(function(el){
+  el.classList.toggle('active',el.getAttribute('data-p')===p);
+ });
+ var titles={
+  tiktok:'تحميل تيك توك بدون علامة مائية 🎵',
+  facebook:'تحميل فيسبوك بدون علامة مائية 📘',
+  instagram:'تحميل إنستغرام بدون علامة مائية 📸'
+ };
+ document.getElementById('main-title').innerText=titles[p];
+}
+
+function detectPlatform(url){
+ var s=url.toLowerCase();
+ if(s.indexOf('tiktok')!==-1||s.indexOf('vm.tiktok')!==-1||s.indexOf('vt.tiktok')!==-1)return 'tiktok';
+ if(s.indexOf('facebook.com')!==-1||s.indexOf('fb.watch')!==-1||s.indexOf('fb.com')!==-1)return 'facebook';
+ if(s.indexOf('instagram.com')!==-1||s.indexOf('instagr.am')!==-1)return 'instagram';
+ return currentPlatform;
+}
+
 async function pst(){
  try{document.getElementById('u').value=await navigator.clipboard.readText()}
  catch(e){document.getElementById('st').innerText='اضغط مطولاً داخل المربع واختر لصق'}
 }
 
-async function go(){
- var url=document.getElementById('u').value.trim(),st=document.getElementById('st');
- if(!url||url.indexOf('tiktok')===-1){st.innerText='⚠️ ضع رابط تيك توك صحيح أولاً!';return}
- st.innerText='⏳ جاري جلب البيانات بأعلى جودة...';
- var resBox=document.getElementById('res');
- resBox.style.display='none';
- var ep='https://tikwm.com'+'/api/?url='+encodeURIComponent(url);
- try{
-  var res=await fetch(ep);
-  var d=await res.json();
-  if(d.code===0&&d.data){
-   mUrl=d.data.music;
-   var vBox=document.getElementById('vid-box'),iBox=document.getElementById('img-box'),grid=document.getElementById('img-grid');
-   if(d.data.images&&d.data.images.length>0){
-    vBox.style.display='none';
-    iBox.style.display='block';
-    document.getElementById('img-title').innerText=d.data.title||'عرض صور تيك توك';
-    grid.innerHTML='';
-    d.data.images.forEach(function(imgUrl,idx){
-     var card=document.createElement('div');
-     card.className='img-card';
-     var img=document.createElement('img');
-     img.src=imgUrl;
-     var btn=document.createElement('button');
-     btn.type='button';
-     btn.className='img-dl';
-     btn.innerText='تنزيل صورة '+(idx+1)+' ⬇️';
-     btn.onclick=function(){dlFile(imgUrl,'ELMOHANDS_Photo_'+(idx+1)+'.jpg')};
-     card.appendChild(img);
-     card.appendChild(btn);
-     grid.appendChild(card);
-    });
-    st.innerText='✅ تم جلب '+d.data.images.length+' صور! اختر ما تريد بالأسفل:';
-   }else{
-    iBox.style.display='none';
-    vBox.style.display='block';
-    document.getElementById('th').src=d.data.cover;
-    document.getElementById('tt').innerText=d.data.title||'جاهز للتنزيل بدون علامة';
-    vUrl=d.data.play;
-    st.innerText='✅ الفيديو جاهز للتنزيل بالأسفل:';
+function quickRun(p){
+ setPlatform(p);
+ go(p);
+}
+
+async function fetchJsonSafe(url,opts){
+ var res=await fetch(url,opts||{});
+ if(!res.ok)throw new Error('HTTP '+res.status);
+ return await res.json();
+}
+
+async function fetchTikTok(url){
+ var res=await fetchJsonSafe('https://tikwm.com);
+ if(res.code===0&&res.data){
+  return{
+   title:res.data.title||'محتوى تيك توك',
+   cover:res.data.cover||'',
+   video:res.data.play||'',
+   music:res.data.music||'',
+   images:Array.isArray(res.data.images)?res.data.images:[]
+  };
+ }
+ throw new Error('TikTok API error');
+}
+
+async function fetchCobalt(url){
+ var endpoints=['https://cobalt.tools'];
+ for(var i=0;i<endpoints.length;i++){
+  try{
+   var d=await fetchJsonSafe(endpoints[i],{
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify({url:url,videoQuality:'1080'})
+   });
+   if(d&&d.url){
+    return{title:'جاهز للتنزيل بدون علامة',cover:'',video:d.url,music:'',images:[]};
    }
-   resBox.style.display='block';
-   boom();
-   setTimeout(function(){resBox.scrollIntoView({behavior:'smooth',block:'nearest'})},150);
-  }else st.innerText='❌ المحتوى خاص أو الرابط غير صالح';
- }catch(e){st.innerText='⚠️ تأكد من اتصالك بالإنترنت وحاول مجدداً'}
+   if(d&&d.status==='picker'&&Array.isArray(d.picker)){
+    var imgs=d.picker.filter(function(x){return x.type==='photo'}).map(function(x){return x.url});
+    var vids=d.picker.filter(function(x){return x.type==='video'}).map(function(x){return x.url});
+    return{title:'محتوى متعدد',cover:'',video:vids[0]||'',music:'',images:imgs};
+   }
+  }catch(e){}
+ }
+ throw new Error('Cobalt failed');
+}
+
+async function fetchSocialFallback(platform,url){
+ var apis=platform==='facebook'
+  ?[
+    'https://ryzendesu.vip,
+    'https://siputzx.my.id
+   ]
+  :[
+    'https://ryzendesu.vip,
+    'https://siputzx.my.id
+   ];
+ for(var i=0;i<apis.length;i++){
+  try{
+   var d=await fetchJsonSafe(apis[i]);
+   var list=Array.isArray(d.data)?d.data:(Array.isArray(d.result)?d.result:[]);
+   if(list.length>0){
+    var imgs=[],vid='';
+    list.forEach(function(item){
+     var link=item.url||item.video||item.download_url||'';
+     if(!link)return;
+     if(link.indexOf('.mp4')!==-1||item.type==='video'||!vid)vid=link;
+     else imgs.push(link);
+    });
+    return{
+     title:platform==='facebook'?'فيديو فيسبوك':'محتوى إنستغرام',
+     cover:list[0].thumbnail||list[0].thumb||'',
+     video:vid,
+     music:'',
+     images:imgs
+    };
+   }
+  }catch(e){}
+ }
+ return await fetchCobalt(url);
+}
+
+function renderResult(data,platform){
+ vUrl=data.video||'';
+ mUrl=data.music||'';
+ var resBox=document.getElementById('res');
+ var vBox=document.getElementById('vid-box');
+ var iBox=document.getElementById('img-box');
+ var grid=document.getElementById('img-grid');
+ var audBtn=document.getElementById('aud-btn');
+
+ audBtn.style.display=mUrl?'flex':'none';
+
+ if(data.images&&data.images.length>0&&!vUrl){
+  vBox.style.display='none';
+  iBox.style.display='block';
+  document.getElementById('img-title').innerText=data.title||'صور بدون علامة';
+  grid.innerHTML='';
+  data.images.forEach(function(imgUrl,idx){
+   var card=document.createElement('div');
+   card.className='img-card';
+   var img=document.createElement('img');
+   img.src=imgUrl;
+   var btn=document.createElement('button');
+   btn.type='button';
+   btn.className='img-dl';
+   btn.innerText='تنزيل صورة '+(idx+1)+' ⬇️';
+   btn.onclick=function(){dlFile(imgUrl,'ELMOHANDS_'+platform+'_'+(idx+1)+'.jpg')};
+   card.appendChild(img);
+   card.appendChild(btn);
+   grid.appendChild(card);
+  });
+ }else{
+  iBox.style.display='none';
+  vBox.style.display='block';
+  var th=document.getElementById('th');
+  th.src=data.cover||'';
+  th.style.display=data.cover?'inline-block':'none';
+  document.getElementById('tt').innerText=data.title||'جاهز للتنزيل بدون علامة';
+ }
+ resBox.style.display='block';
+ boom();
+ setTimeout(function(){resBox.scrollIntoView({behavior:'smooth',block:'nearest'})},150);
+}
+
+async function go(forcedPlatform){
+ var url=document.getElementById('u').value.trim();
+ var st=document.getElementById('st');
+ if(!url||url.indexOf('http')!==0){st.innerText='⚠️ ضع رابط صحيح يبدأ بـ http أو https أولاً!';return}
+ var p=forcedPlatform||detectPlatform(url);
+ setPlatform(p);
+ st.innerText='⏳ جاري جلب المحتوى عبر API...';
+ document.getElementById('res').style.display='none';
+
+ try{
+  var data=(p==='tiktok')?await fetchTikTok(url):await fetchSocialFallback(p,url);
+  if(!data.video&&(!data.images||data.images.length===0)){
+   st.innerText='❌ لم يتم العثور على رابط مباشر (قد يكون الحساب خاصاً)';
+   return;
+  }
+  renderResult(data,p);
+  st.innerText='✅ تم جلب المحتوى بنجاح!';
+ }catch(e){
+  st.innerText='⚠️ تعذر الوصول للـ API حالياً (قيود CORS أو رابط غير مدعوم)';
+ }
 }
 
 async function dlFile(link,fname){
+ if(!link){document.getElementById('st').innerText='⚠️ لا يوجد رابط متاح للتنزيل';return}
  var st=document.getElementById('st');
- st.innerText='⏳ جاري تنزيل الملف لهاتفك... انتظر ثواني';
+ st.innerText='⏳ جاري تنزيل الملف...';
  try{
   var r=await fetch(link);
   var blob=await r.blob();
@@ -180,10 +337,10 @@ async function dlFile(link,fname){
   a.href=URL.createObjectURL(blob);
   a.download=fname;
   document.body.appendChild(a);a.click();a.remove();
-  st.innerText='✅ تم حفظ الملف في هاتفك بنجاح!';
+  st.innerText='✅ تم حفظ الملف بنجاح!';
  }catch(e){
   window.open(link,'_blank');
-  st.innerText='💡 اضغط مطولاً على الصورة/الفيديو واختر تنزيل (Download)';
+  st.innerText='💡 تم فتح الملف في تبويب جديد؛ احفظه من هناك إذا منع المتصفح التنزيل المباشر';
  }
 }
 </script>
