@@ -7,170 +7,207 @@
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{
- --bg:#05060a;
- --panel:rgba(14,17,28,.86);
- --gold:#f5c451;
- --cyan:#22d3ee;
- --text:#f8fafc;
- --muted:#94a3b8;
-}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
 body{
- background:
-  radial-gradient(900px 500px at 15% 10%,rgba(245,196,81,.16),transparent 60%),
-  radial-gradient(800px 500px at 85% 90%,rgba(34,211,238,.14),transparent 60%),
-  linear-gradient(160deg,#040508 0%,#0b0f1c 50%,#05060b 100%);
- color:var(--text);
+ background:radial-gradient(circle at 50% 0%,#141b2e 0%,#060811 55%,#020307 100%);
+ color:#fff;
  min-height:100vh;
+ width:100%;
  display:flex;
  flex-direction:column;
- justify-content:center;
+ justify-content:space-between;
  align-items:center;
- padding:22px 14px 40px;
+ padding:32px 20px 28px;
  overflow-x:hidden;
  position:relative;
 }
-.grid-bg{
- position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:
-  linear-gradient(rgba(245,196,81,.045) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(245,196,81,.045) 1px,transparent 1px);
- background-size:38px 38px;
- mask-image:radial-gradient(circle at center,#000 35%,transparent 85%);
+.orb{
+ position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;opacity:.5;
+ animation:drift 12s ease-in-out infinite alternate;
 }
+.orb-1{width:420px;height:420px;background:#d97706;top:-120px;right:-80px}
+.orb-2{width:400px;height:400px;background:#0891b2;bottom:-120px;left:-90px;animation-delay:-4s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,-25px) scale(1.12)}}
+
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-.hero-2027{position:relative;z-index:3;text-align:center;margin-bottom:18px}
-.crown-tag{
- display:inline-block;font-size:11px;font-weight:900;letter-spacing:2px;
- color:var(--gold);background:rgba(245,196,81,.1);
- border:1px solid rgba(245,196,81,.35);padding:4px 14px;border-radius:99px;margin-bottom:6px;
+.top-celebration{
+ position:relative;z-index:3;text-align:center;width:100%;margin-top:6px;
 }
-.year-num{
- font-size:54px;font-weight:900;line-height:.95;
- background:linear-gradient(135deg,#fff6d6 0%,#f5c451 45%,#d97706 100%);
+.vip-ribbon{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:6px 20px;border-radius:99px;
+ background:linear-gradient(90deg,rgba(245,196,81,.18),rgba(255,255,255,.06),rgba(245,196,81,.18));
+ border:1px solid rgba(245,196,81,.5);
+ font-size:12px;font-weight:900;letter-spacing:2px;color:#fde68a;
+ box-shadow:0 0 30px rgba(245,196,81,.25);
+}
+.year-3d{
+ font-size:74px;font-weight:900;line-height:1;margin:10px 0 4px;
+ background:linear-gradient(180deg,#ffffff 0%,#fde68a 45%,#d97706 100%);
  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 8px 25px rgba(245,196,81,.35));
+ filter:drop-shadow(0 12px 35px rgba(245,196,81,.45));
 }
-.year-caption{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:1.5px;margin-top:4px}
-
-.shell{
- position:relative;z-index:3;width:100%;max-width:460px;
- background:var(--panel);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
- border-radius:28px;border:1px solid rgba(245,196,81,.32);
- padding:24px 18px 20px;
- box-shadow:0 30px 80px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04) inset;
-}
-.brand-row{
- display:flex;align-items:center;justify-content:space-between;
- margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);
-}
-.brand-name{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.8px}
-.vip-pill{
- font-size:11px;font-weight:900;color:#0b0f1c;
- background:linear-gradient(135deg,#fde68a,#f59e0b);padding:3px 10px;border-radius:99px;
-}
-h1{font-size:20px;font-weight:900;text-align:center;margin-bottom:16px;color:#fff}
-
-.tabs{
- display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;
- background:rgba(0,0,0,.35);padding:6px;border-radius:18px;border:1px solid rgba(255,255,255,.07);
-}
-.tab{
- border:none;background:transparent;color:var(--muted);
- padding:10px 6px;border-radius:13px;font-size:13px;font-weight:900;cursor:pointer;transition:.25s;
-}
-.tab.active{
- color:#0b0f1c;background:linear-gradient(135deg,#fde68a,#f5c451);
- box-shadow:0 6px 18px rgba(245,196,81,.3);
+.sub-brand{
+ font-size:14px;font-weight:900;color:#e2e8f0;letter-spacing:3px;
 }
 
-.input-wrap{display:flex;gap:8px;margin-bottom:12px}
-input{
- flex:1;padding:14px;border-radius:16px;border:1px solid rgba(245,196,81,.28);
- background:rgba(4,6,12,.75);color:#fff;font-size:13.5px;outline:none;direction:ltr;
-}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.15)}
-.paste-btn{
- padding:0 15px;border-radius:16px;border:1px solid rgba(245,196,81,.35);
- background:rgba(245,196,81,.12);color:var(--gold);font-weight:900;font-size:13px;cursor:pointer;
+.full-stage{
+ position:relative;z-index:3;width:100%;max-width:680px;
+ display:flex;flex-direction:column;align-items:center;
+ margin:22px 0;
 }
 
-.main-btn{
- width:100%;padding:15px;border:none;border-radius:17px;
- font-size:15.5px;font-weight:900;color:#090c15;
- background:linear-gradient(135deg,#fef08a 0%,#f5c451 50%,#d97706 100%);
- cursor:pointer;box-shadow:0 12px 28px rgba(245,196,81,.28);transition:.25s;
+.stage-head{
+ text-align:center;margin-bottom:22px;
 }
-.main-btn:hover{transform:translateY(-2px)}
-
-.platform-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-.p-btn{
- padding:11px 10px;border-radius:14px;font-size:12.5px;font-weight:900;
- cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+.stage-head h1{
+ font-size:26px;font-weight:900;color:#fff;margin-bottom:6px;
+ text-shadow:0 4px 20px rgba(0,0,0,.6);
 }
-.p-btn.fb{background:rgba(37,99,235,.18);border:1px solid rgba(59,130,246,.5);color:#93c5fd}
-.p-btn.ig{background:rgba(225,29,72,.18);border:1px solid rgba(244,63,94,.5);color:#fda4af}
+.stage-head p{
+ font-size:13.5px;color:#94a3b8;font-weight:700;
+}
 
-#st{margin-top:13px;font-size:13px;font-weight:800;color:var(--gold);text-align:center;min-height:20px}
+.selector{
+ width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+ margin-bottom:20px;
+}
+.sel-item{
+ padding:14px 10px;border-radius:99px;
+ border:1px solid rgba(255,255,255,.15);
+ background:rgba(255,255,255,.05);
+ backdrop-filter:blur(12px);
+ color:#cbd5e1;font-size:14px;font-weight:900;
+ cursor:pointer;transition:.25s;
+}
+.sel-item:hover{background:rgba(255,255,255,.12);color:#fff}
+.sel-item.active{
+ color:#070910;border-color:transparent;
+ background:linear-gradient(135deg,#fef08a 0%,#f5c451 55%,#eab308 100%);
+ box-shadow:0 10px 28px rgba(245,196,81,.4);
+ transform:translateY(-2px);
+}
+
+.single-box{
+ width:100%;display:flex;align-items:center;gap:10px;
+ background:rgba(8,12,22,.72);
+ backdrop-filter:blur(16px);
+ border:1.5px solid rgba(245,196,81,.45);
+ border-radius:99px;padding:7px 8px 7px 14px;
+ margin-bottom:16px;transition:.25s;
+ box-shadow:0 15px 40px rgba(0,0,0,.55);
+}
+.single-box:focus-within{
+ border-color:#fde68a;
+ box-shadow:0 0 0 4px rgba(245,196,81,.18),0 15px 40px rgba(0,0,0,.6);
+}
+.single-box input{
+ flex:1;border:none;background:transparent;
+ color:#fff;font-size:14.5px;padding:11px 10px;
+ outline:none;direction:ltr;
+}
+.paste-pill{
+ padding:11px 20px;border-radius:99px;border:none;
+ background:linear-gradient(135deg,rgba(245,196,81,.28),rgba(245,196,81,.14));
+ color:#fde68a;font-size:13.5px;font-weight:900;cursor:pointer;transition:.2s;
+}
+.paste-pill:hover{background:rgba(245,196,81,.4)}
+
+.go-vip{
+ width:100%;padding:17px;border:none;border-radius:99px;
+ font-size:17px;font-weight:900;color:#070910;
+ background:linear-gradient(90deg,#fef08a,#f5c451,#fbbf24,#fef08a);
+ background-size:200% auto;
+ cursor:pointer;
+ box-shadow:0 16px 38px rgba(245,196,81,.38);
+ transition:.3s;
+}
+.go-vip:hover{background-position:right center;transform:translateY(-2px)}
+
+.quick-row{
+ width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+}
+.q-pill{
+ padding:13px 12px;border-radius:99px;
+ font-size:13.5px;font-weight:900;cursor:pointer;transition:.25s;
+ border:1px solid rgba(255,255,255,.15);
+ background:rgba(255,255,255,.05);backdrop-filter:blur(10px);color:#e2e8f0;
+}
+.q-pill.fb:hover{border-color:#3b82f6;background:rgba(37,99,235,.28);color:#93c5fd}
+.q-pill.ig:hover{border-color:#f43f5e;background:rgba(225,29,72,.28);color:#fda4af}
+
+#st{
+ margin-top:16px;font-size:14px;font-weight:800;
+ color:#fde68a;text-align:center;min-height:22px;
+}
 
 #res{
- display:none;margin-top:14px;padding:14px;border-radius:20px;
- background:rgba(4,6,12,.78);border:1px solid rgba(245,196,81,.3);
- max-height:58vh;overflow-y:auto;text-align:center;
+ display:none;width:100%;margin-top:18px;padding:16px 0;
+ border-top:1px solid rgba(245,196,81,.28);
+ text-align:center;
 }
-.th{width:115px;height:145px;object-fit:cover;border-radius:15px;border:2px solid var(--gold);margin-bottom:8px}
+.th{
+ width:130px;height:165px;object-fit:cover;border-radius:20px;
+ border:2px solid #f5c451;margin-bottom:10px;
+ box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
 .dl-btn{
- width:100%;padding:13px;border:none;border-radius:14px;
- font-size:14px;font-weight:900;color:#fff;cursor:pointer;margin-top:8px;
+ width:100%;padding:15px;border:none;border-radius:99px;
+ font-size:15px;font-weight:900;color:#fff;cursor:pointer;margin-top:10px;
  display:flex;align-items:center;justify-content:center;gap:8px;
 }
 .dl-vid{background:linear-gradient(135deg,#059669,#10b981)}
 .dl-aud{background:linear-gradient(135deg,#b45309,#f59e0b)}
 .dl-alt{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
-.img-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-.img-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,196,81,.25);border-radius:13px;padding:7px}
-.img-card img{width:100%;height:135px;object-fit:cover;border-radius:9px;margin-bottom:6px}
-.img-dl{width:100%;padding:8px;border:none;border-radius:9px;background:var(--gold);color:#090c15;font-weight:900;font-size:12px;cursor:pointer}
-.footer{margin-top:16px;text-align:center;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px}
+.img-card{background:rgba(255,255,255,.05);border:1px solid rgba(245,196,81,.3);border-radius:18px;padding:8px}
+.img-card img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.img-dl{width:100%;padding:9px;border:none;border-radius:99px;background:#f5c451;color:#070910;font-weight:900;font-size:12.5px;cursor:pointer}
+
+.sig{
+ position:relative;z-index:3;text-align:center;font-size:12px;
+ color:#64748b;font-weight:900;letter-spacing:2px;margin-top:12px;
+}
+@media(max-width:480px){
+ .year-3d{font-size:60px}
+ .stage-head h1{font-size:21px}
+}
 </style>
 </head>
-
 <body>
-<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
 <canvas id="fx"></canvas>
 
-<div class="hero-2027">
- <div class="crown-tag">ROYAL VIP EDITION</div>
- <div class="year-num">2027</div>
- <div class="year-caption">ELMOHANDS MARWAN • ULTRA DOWNLOADER</div>
+<div class="top-celebration">
+ <div class="vip-ribbon">👑 VIP EDITION • 2027 👑</div>
+ <div class="year-3d">2027</div>
+ <div class="sub-brand">ELMOHANDS MARWAN</div>
 </div>
 
-<div class="shell">
- <div class="brand-row">
-  <span class="brand-name">👑 ELMOHANDS MARWAN</span>
-  <span class="vip-pill">NO WATERMARK</span>
+<main class="full-stage">
+ <div class="stage-head">
+  <h1 id="page-title">تحميل تيك توك بدون علامة مائية 🎵</h1>
+  <p>اختر المنصة ثم ضع الرابط في الخانة بالأسفل</p>
  </div>
 
- <h1 id="page-title">تحميل تيك توك بدون علامة مائية 🎵</h1>
-
- <div class="tabs">
-  <button type="button" class="tab active" id="tab-tiktok" onclick="selectTab('tiktok')">🎵 تيك توك</button>
-  <button type="button" class="tab" id="tab-facebook" onclick="selectTab('facebook')">📘 فيسبوك</button>
-  <button type="button" class="tab" id="tab-instagram" onclick="selectTab('instagram')">📸 إنستغرام</button>
+ <div class="selector">
+  <button type="button" class="sel-item active" id="tab-tiktok" onclick="selectTab('tiktok')">🎵 تيك توك</button>
+  <button type="button" class="sel-item" id="tab-facebook" onclick="selectTab('facebook')">📘 فيسبوك</button>
+  <button type="button" class="sel-item" id="tab-instagram" onclick="selectTab('instagram')">📸 إنستغرام</button>
  </div>
 
- <div class="input-wrap">
-  <input type="text" id="url-input" placeholder="الصق رابط الفيديو أو الصور هنا...">
-  <button type="button" class="paste-btn" onclick="pasteLink()">لصق 📋</button>
+ <div class="single-box">
+  <input type="text" id="url-input" placeholder="ضع رابط الفيديو أو الصور هنا...">
+  <button type="button" class="paste-pill" onclick="pasteLink()">لصق 📋</button>
  </div>
 
- <button type="button" class="main-btn" onclick="startDownload()">جلب المحتوى بأعلى جودة ⚡</button>
+ <button type="button" class="go-vip" onclick="startDownload()">جلب المحتوى الآن ⚡</button>
 
- <div class="platform-btns">
-  <button type="button" class="p-btn fb" onclick="runFor('facebook')">📘 تحميل فيسبوك</button>
-  <button type="button" class="p-btn ig" onclick="runFor('instagram')">📸 تحميل إنستغرام</button>
+ <div class="quick-row">
+  <button type="button" class="q-pill fb" onclick="runFor('facebook')">📘 تنزيل فيسبوك</button>
+  <button type="button" class="q-pill ig" onclick="runFor('instagram')">📸 تنزيل إنستغرام</button>
  </div>
 
  <div id="st"></div>
@@ -178,76 +215,21 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.15)}
  <div id="res">
   <div id="vid-box">
    <img id="th" class="th" alt="">
-   <div id="tt" style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;line-height:1.5"></div>
-   <button type="button" class="dl-btn dl-vid" onclick="saveMedia(vUrl,'ELMOHANDS_Video_2027.mp4')">تنزيل الفيديو MP4 بدون علامة 🎬⬇️</button>
-  </div>
-
-  <div id="img-box" style="display:none">
-   <div id="img-title" style="font-size:12.5px;color:#e2e8f0;margin-bottom:6px"></div>
-   <div id="img-grid" class="img-grid"></div>
-  </div>
-
-  <button type="button" id="aud-btn" class="dl-btn dl-aud" onclick="saveMedia(mUrl,'ELMOHANDS_Audio_2027.mp3')">تنزيل الصوت الأصلي MP3 🎧⬇️</button>
- </div>
-
- <div class="footer">DEVELOPED BY ELMOHANDS MARWAN © 2027</div>
-</div>
-<body>
-<div class="grid-bg"></div>
-<canvas id="fx"></canvas>
-
-<div class="hero-2027">
- <div class="crown-tag">ROYAL VIP EDITION</div>
- <div class="year-num">2027</div>
- <div class="year-caption">ELMOHANDS MARWAN • ULTRA DOWNLOADER</div>
-</div>
-
-<div class="shell">
- <div class="brand-row">
-  <span class="brand-name">👑 ELMOHANDS MARWAN</span>
-  <span class="vip-pill">NO WATERMARK</span>
- </div>
-
- <h1 id="page-title">تحميل تيك توك بدون علامة مائية 🎵</h1>
-
- <div class="tabs">
-  <button type="button" class="tab active" id="tab-tiktok" onclick="selectTab('tiktok')">🎵 تيك توك</button>
-  <button type="button" class="tab" id="tab-facebook" onclick="selectTab('facebook')">📘 فيسبوك</button>
-  <button type="button" class="tab" id="tab-instagram" onclick="selectTab('instagram')">📸 إنستغرام</button>
- </div>
-
- <div class="input-wrap">
-  <input type="text" id="url-input" placeholder="الصق رابط الفيديو أو الصور هنا...">
-  <button type="button" class="paste-btn" onclick="pasteLink()">لصق 📋</button>
- </div>
-
- <button type="button" class="main-btn" onclick="startDownload()">جلب المحتوى بأعلى جودة ⚡</button>
-
- <div class="platform-btns">
-  <button type="button" class="p-btn fb" onclick="runFor('facebook')">📘 تحميل فيسبوك</button>
-  <button type="button" class="p-btn ig" onclick="runFor('instagram')">📸 تحميل إنستغرام</button>
- </div>
-
- <div id="st"></div>
-
- <div id="res">
-  <div id="vid-box">
-   <img id="th" class="th" alt="">
-   <div id="tt" style="font-size:12.5px;color:#e2e8f0;margin-bottom:8px;line-height:1.5"></div>
+   <div id="tt" style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;line-height:1.6"></div>
    <button type="button" id="vid-dl-btn" class="dl-btn dl-vid" onclick="saveMedia(vUrl,'ELMOHANDS_Video_2027.mp4')">تنزيل الفيديو MP4 بدون علامة 🎬⬇️</button>
   </div>
 
   <div id="img-box" style="display:none">
-   <div id="img-title" style="font-size:12.5px;color:#e2e8f0;margin-bottom:6px"></div>
+   <div id="img-title" style="font-size:13.5px;color:#e2e8f0;margin-bottom:8px"></div>
    <div id="img-grid" class="img-grid"></div>
   </div>
 
   <button type="button" id="aud-btn" class="dl-btn dl-aud" onclick="saveMedia(mUrl,'ELMOHANDS_Audio_2027.mp3')">تنزيل الصوت الأصلي MP3 🎧⬇️</button>
   <button type="button" id="mirror-btn" class="dl-btn dl-alt" style="display:none" onclick="openExternalMirror()">فتح سيرفر التحميل المباشر (نسخ الرابط تلقائياً) 🚀</button>
  </div>
+</main>
 
- <div class="footer">DEVELOPED BY ELMOHANDS MARWAN © 2027</div>
-</div>
+<footer class="sig">POWERED BY ELMOHANDS MARWAN © 2027</footer>
 <script>
 var canvas=document.getElementById('fx');
 var ctx=canvas.getContext('2d');
@@ -257,10 +239,10 @@ function resizeFx(){W=canvas.width=window.innerWidth;H=canvas.height=window.inne
 window.addEventListener('resize',resizeFx);
 resizeFx();
 
-for(var i=0;i<45;i++){
+for(var i=0;i<50;i++){
  dots.push({
-  x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.8,
-  vy:Math.random()*0.7+0.25,c:i%3===0?'#f5c451':(i%3===1?'#22d3ee':'#ffffff')
+  x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+0.8,
+  vy:Math.random()*0.65+0.2,c:i%2===0?'#fde68a':'#38bdf8'
  });
 }
 
@@ -269,7 +251,7 @@ function drawFx(){
  for(var i=0;i<dots.length;i++){
   var d=dots[i];
   ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-  ctx.fillStyle=d.c;ctx.globalAlpha=0.55;ctx.fill();
+  ctx.fillStyle=d.c;ctx.globalAlpha=0.5;ctx.fill();
   d.y-=d.vy;
   if(d.y<-5){d.y=H+5;d.x=Math.random()*W;}
  }
@@ -282,7 +264,7 @@ var activePlatform='tiktok',vUrl='',mUrl='',lastRawUrl='';
 
 function selectTab(p){
  activePlatform=p;
- var all=document.querySelectorAll('.tab');
+ var all=document.querySelectorAll('.sel-item');
  for(var i=0;i<all.length;i++)all[i].classList.remove('active');
  var el=document.getElementById('tab-'+p);
  if(el)el.classList.add('active');
@@ -341,9 +323,7 @@ async function fetchViaCorsProxy(targetUrl){
   'https://api.allorigins.'+'win/raw?url='+encodeURIComponent(targetUrl)
  ];
  for(var i=0;i<proxies.length;i++){
-  try{
-   return await getJson(proxies[i]);
-  }catch(e){}
+  try{return await getJson(proxies[i]);}catch(e){}
  }
  throw new Error('PROXY_FAIL');
 }
@@ -365,7 +345,6 @@ async function apiTikTok(link){
 
 async function apiSocial(platform,link){
  var enc=encodeURIComponent(link);
-
  var cobaltNodes=[
   'https://rue-cobalt.'+'xenon.zone/',
   'https://api.cobalt.'+'https://tacohitbox.com',
@@ -537,4 +516,3 @@ async function saveMedia(fileUrl,fileName){
 </script>
 </body>
 </html>
-
